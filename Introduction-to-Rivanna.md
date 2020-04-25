@@ -22,3 +22,22 @@ Now, we want to see what files and folder (if any) exist in your current directo
 ls
 ```
 `ls` = "list"
+
+As a quick lesson, we will make a new folder and then go into that folder and create a new file
+
+```bash
+mkdir testfolder 
+cd testfolder # "change directory
+echo "Hello, world!" > testfile.txt
+```
+
+To log out of Rivanna, enter:
+
+```bash
+logout
+```
+***
+
+### `/home` directory vs. `/scratch` directory
+
+Rivanna has a `/home` directory that is meant for long-term storage, but only allows 50 GB per user. We will be doing most of our work in the `/scratch` directory, which allows up to 10 TB per user. The caveat is that storage is only guaranteed for 90 days, and files that aren't actively being accessed can be deleted after this time.
