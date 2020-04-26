@@ -23,3 +23,10 @@ Once completed, log back in to Rivanna and check that the files are there.
 cd /scratch/computingID/tutorial/0-raw/
 ls
 ```
+
+Feel free to `cd` into the sub-directories and look at the contents with `ls`.
+
+```bash
+cd /scratch/computingID/tutorial/
+mkdir 1-cat
+```
