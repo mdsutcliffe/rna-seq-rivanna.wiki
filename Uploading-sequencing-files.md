@@ -45,21 +45,21 @@ find 0-raw -name "*.fastq.gz"
 # Output: 0-raw/MADM_bead2/MADM_bead2_L002-ds.e7d8c44ff59c40278c1f2718dfac8a75/MADM-bead2_S6_L002_R1_001.fastq.gz
 # Output: ...
 
-find 0-raw -name "*.fastq.gz"| cut -f 4 -d "/"
+find 0-raw -name "*.fastq.gz" | cut -f 4 -d "/"
 # Output: MADM-bead2_S6_L003_R2_001.fastq.gz
 # Output: MADM-bead2_S6_L003_R1_001.fastq.gz
 # Output: MADM-bead2_S6_L002_R2_001.fastq.gz
 # Output: MADM-bead2_S6_L002_R1_001.fastq.gz
 # Output: ...
 
-find 0-raw -name "*.fastq.gz"| cut -f 4 -d "/" | cut -f 1 -d "_"
+find 0-raw -name "*.fastq.gz" | cut -f 4 -d "/" | cut -f 1 -d "_"
 # Output: MADM-bead2
 # Output: MADM-bead2
 # Output: MADM-bead2
 # Output: MADM-bead2
 # Output: ...
 
-find 0-raw -name "*.fastq.gz"| cut -f 4 -d "/" | cut -f 1 -d "_" | sort -u
+find 0-raw -name "*.fastq.gz" | cut -f 4 -d "/" | cut -f 1 -d "_" | sort -u
 # Output: MADM-bead1
 # Output: MADM-bead2
 # Output: MADM-bead3
@@ -72,9 +72,8 @@ find 0-raw -name "*.fastq.gz"| cut -f 4 -d "/" | cut -f 1 -d "_" | sort -u
 
 Now that we have our list of sample names, we will assign it to a variable. We will then loop through those samples, concatenate them, and save them to a new file in the `1-cat` folder.
 
-
 ```bash
-SAMPLES=$(find 0-raw -name "*.fastq.gz"| cut -f 4 -d "/" | cut -f 1 -d "_" | sort -u)
+SAMPLES=$(find 0-raw -name "*.fastq.gz" | cut -f 4 -d "/" | cut -f 1 -d "_" | sort -u)
 for ISAMPLE in $SAMPLES
 do
   # Print the sample name to show progress
@@ -87,3 +86,17 @@ do
   cat $R2FILES > ./1-cat/${ISAMPLE}_R2.fastq.gz
 done
 ```
+
+After this is done, we can check the results.
+
+```bash
+cd 1-cat
+ls -lh
+```
+
+`-l` option = list the files one per line
+`-h` option = "human-readable" format. This will print out file sizes in giga/mega/kilo-bytes rather than total bytes. For example: 326M instead of 340797940
+
+Note that when you want to use multiple one-letter options, you can combine them into one flag.
+
+Because we are working with 6 paired-end samples, you should see 12 files. As a sanity check, you could manually compare these file sizes to the sizes of the individual files that were merged
