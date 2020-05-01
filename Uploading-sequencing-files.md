@@ -77,13 +77,13 @@ Now that we have our list of sample names, we will assign it to a variable. We w
 SAMPLES=$(find 0-raw -name "*.fastq.gz"| cut -f 4 -d "/" | cut -f 1 -d "_" | sort -u)
 for ISAMPLE in $SAMPLES
 do
-# Print the sample name to show progress
-echo $ISAMPLE
-# Gather the R1 and R2 file names
-R1FILES=$(find 0-raw -name "$ISAMPLE*.fastq.gz" | sort | grep "R1")
-R2FILES=$(find 0-raw -name "$ISAMPLE*.fastq.gz" | sort | grep "R2")
-# Concatenate files and save to new file
-cat $R1FILES > ./1-cat/${ISAMPLE}_R1.fastq.gz
-cat $R2FILES > ./1-cat/${ISAMPLE}_R2.fastq.gz
+    # Print the sample name to show progress
+    echo $ISAMPLE
+    # Gather the R1 and R2 file names
+    R1FILES=$(find 0-raw -name "$ISAMPLE*.fastq.gz" | sort | grep "R1")
+    R2FILES=$(find 0-raw -name "$ISAMPLE*.fastq.gz" | sort | grep "R2")
+    # Concatenate files and save to new file
+    cat $R1FILES > ./1-cat/${ISAMPLE}_R1.fastq.gz
+    cat $R2FILES > ./1-cat/${ISAMPLE}_R2.fastq.gz
 done
 ```
