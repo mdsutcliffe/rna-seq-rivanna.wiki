@@ -82,6 +82,30 @@ do
 done
 ```
 `-q 10 -t 0.01 -k 0` = options for the trimming that Alex from the Bioinformatics core had previously suggested. You can see the entire list of options here: https://github.com/ExpressionAnalysis/ea-utils/blob/wiki/FastqMcf.md
+
 `-o` = output file names (appears twice for the paired end reads)
 
-T
+This step should only take ~15 minutes to complete, but we reserved the processors for the full hour. We can return these cores early (think library books) with the following command:
+
+```bash
+scancel -u computingID
+```
+
+Lastly, we want to verify that the adapter trimming step had worked. Above, I mentioned that the software will trim off the adapter sequences. However, if a read is mostly just the adapter, it will end up too short to confidently align later. Knowing this, the software will remove these reads for us.
+
+But how many reads did it remove? We can find this information in the log files. The command below will find those log files, look for specific strings in them, and get the number of reads.
+
+```bash
+cd /scratch/computingID/tutorial/
+
+SAMPLES=$(find 2-trim/log -name *.log | cut -f 3 -d "/" | cut -f 1 -d "." | sort -u)
+for ISAMPLE in $SAMPLES
+do
+  TOTALREADS=$(grep "Total reads" 2-trim/log/${ISAMPLE}.trim.log | cut -f 3 -d " ")
+  TOOSHORT=$(grep "Too short" 2-trim/log/${ISAMPLE}.trim.log | cut -f 5 -d " ")
+  REMAINING=$(( $TOTALREADS - $TOOSHORT )) # Double parentheses allows us to do math
+echo -e "|"$ISAMPLE"|"$TOTALREADS"|"$TOOSHORT"|"$REMAINING"|"
+done
+
+This should print out a small table. Hopefully the variable names in the `echo` command above is clear enough to identify what each column represents. You should notice that ~40,000 reads are removed from each sample, retaining ~7 million reads per sample.
+```
