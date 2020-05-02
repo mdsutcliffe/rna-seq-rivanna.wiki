@@ -37,7 +37,9 @@ find 0-raw -name "*.fastq.gz" | cut -f 4 -d "/" | cut -f 1 -d "_" | sort -u
 # Output: MADM-bead5
 # Output: MADM-bead6
 ```
+
 `cut` = used to extract elements/"fields" `-f` based on a delimiter `-d`. Here, we first used it to get the fourth field using the forward slash as a delimiter.
+
 `sort -u` = alphanumerically sort the results and remove duplicates using the "unique" `-u` flag
 
 Now that we have our list of sample names, we will assign it to a variable. We will then loop through those samples, concatenate them, and save them to a new file in the `1-cat` folder.
@@ -65,6 +67,7 @@ ls -lh
 ```
 
 `-l` option = list the files one per line
+
 `-h` option = "human-readable" format. This will print out file sizes in giga/mega/kilo-bytes rather than total bytes. For example: 326M instead of 340797940
 
 Note that when you want to use multiple one-letter options, you can combine them into one flag.
