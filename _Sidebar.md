@@ -1,9 +1,9 @@
-[Home](https://github.com/mdsutcliffe/rna-seq-rivanna/wiki)
+0. [Home](https://github.com/mdsutcliffe/rna-seq-rivanna/wiki)
 
-[Introduction to Rivanna](https://github.com/mdsutcliffe/rna-seq-rivanna/wiki/Introduction-to-Rivanna)
+1. [Introduction to Rivanna](https://github.com/mdsutcliffe/rna-seq-rivanna/wiki/Introduction-to-Rivanna)
 
-[Uploading sequencing files](https://github.com/mdsutcliffe/rna-seq-rivanna/wiki/Uploading-sequencing-files)
+2. [Uploading sequencing files](https://github.com/mdsutcliffe/rna-seq-rivanna/wiki/Uploading-sequencing-files)
 
-[Concatenating files](https://github.com/mdsutcliffe/rna-seq-rivanna/wiki/Concatenating-files)
+3. [Concatenating files](https://github.com/mdsutcliffe/rna-seq-rivanna/wiki/Concatenating-files)
 
-[Adapter trimming](https://github.com/mdsutcliffe/rna-seq-rivanna/wiki/Adapter-trimming)
+4. [Adapter trimming](https://github.com/mdsutcliffe/rna-seq-rivanna/wiki/Adapter-trimming)
