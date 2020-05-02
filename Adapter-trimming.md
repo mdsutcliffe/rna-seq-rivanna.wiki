@@ -38,4 +38,50 @@ echo -e ">NexteraAdapter\nCTGTCTCTTATACACATCT" > nextera_adapters.fa
 
 If you want, you can view this file we created using the `cat nextera_adapters.fa` command.
 
-### Adapter trimming
+### \*\* Rivanna lesson \*\*
+
+Before we move on, this is a good time to understand how Rivanna's system works. Nothing that we've done up to this point has been very computationally-intensive. Because of this, we could run our commands on Rivanna's "front-end", which is a small group of shared processors available to everyone. If we were to run the next set of commands on the front-end, it's very possible that the Rivanna staff will kill our jobs and get mad at us.
+
+To avoid this (and avoid being banned from Rivanna), we have to reserve processing cores for our own use. An overwhelming amount of detail on the many ways we can do this can be found on the research computing website: https://www.rc.virginia.edu/userinfo/rivanna/slurm/ . However, to keep it simple, we will run an "interactive job" using the `ijob` command. 
+
+```bash
+ijob -A janeslab -p standard -c 1 -t 1:00:00
+```
+
+`-A janeslab` = account to bill. To see which accounts you have access to, run the `allocations` command.
+
+`-p standard` = partition to use. Rivanna has some specialty processors that can be massively parallelized and others that supports a lot of memory usage. We will only be working with the "standard" partition.
+
+`-c 1` = number of cores to request. The software we are using for this step cannot utilize more than one processing core, so 1 is sufficient.
+
+`-t 1:00:00` = amount of time to request (1 hour, 0 min, 0 sec).
+
+If you ran the `allocations` command as suggested above, you will see how many "service-units" we have remaining. These service-units are the number of "core-hours" we have available. 1 core for 1 hour (as in the above command) is 1 service-unit. 2 cores for 1 hour = 1 core for 2 hours = 2 service-units.
+
+**Please don't arbitrarily request many cores or many hours. These should be informed decisions. If you are unsure of how many cores or hours you need to request, ask someone with more experience.**
+
+After running the above `ijob` command, you should see a confirmation message: `salloc: Granted job allocation ########`. We can now move on to the actual adapter trimming step.
+
+## Adapter trimming
+
+Similar to how we did the concatenation step, we will loop through the samples, call the software function `fastq-mcf` and provide the adapter sequence file, our sample files, and output file names.
+
+```bash
+cd /scratch/computingID/tutorial/
+mkdir 2-trim
+# Also make a subfolder to save the log files
+mkdir 2-trim/log
+
+SAMPLES=$(find 1-cat -name "*.fastq.gz" | cut -f 2 -d "/" | cut -f 1 -d "_" | sort -u)
+for ISAMPLE in $SAMPLES
+do
+  # Print the sample name to show progress
+  echo $ISAMPLE
+  # Adapter trimming
+  ~/software/ea-utils/ea-utils-master/clipper/fastq-mcf -q 10 -t 0.01 -k 0 ~/adapters/nextera_adapters.fa "./1-cat/${ISAMPLE}_R1.fastq.gz" "./1-cat/${ISAMPLE}_R2.fastq.gz" -o "./2-trim/${ISAMPLE}_R1.trim.fastq.gz" -o "./2-trim/${ISAMPLE}_R2.trim.fastq.gz" > "./2-trim/log/${ISAMPLE}.trim.log"
+done
+```
+`-q 10 -t 0.01 -k 0` = options for the trimming that Alex from the Bioinformatics core had previously suggested. You can see the entire list of options here: https://github.com/ExpressionAnalysis/ea-utils/blob/wiki/FastqMcf.md
+`-o` = output file names (appears twice for the paired end reads)
+
+T
