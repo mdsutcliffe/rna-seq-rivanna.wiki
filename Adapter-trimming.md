@@ -106,6 +106,15 @@ do
   REMAINING=$(( $TOTALREADS - $TOOSHORT )) # Double parentheses allows us to do math
 echo -e "|"$ISAMPLE"|"$TOTALREADS"|"$TOOSHORT"|"$REMAINING"|"
 done
+```
 
 This should print out a small table. Hopefully the variable names in the `echo` command above is clear enough to identify what each column represents. You should notice that ~40,000 reads are removed from each sample, retaining ~7 million reads per sample.
+
+```
+|MADM-bead1|7204230|40877|7163353|
+|MADM-bead2|6917269|43976|6873293|
+|MADM-bead3|7457415|43945|7413470|
+|MADM-bead4|7547838|42096|7505742|
+|MADM-bead5|6970308|37084|6933224|
+|MADM-bead6|7138946|43154|7095792|
 ```
