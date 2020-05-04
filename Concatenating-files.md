@@ -1,7 +1,7 @@
 You may have noticed that there are a lot of files here and that there is more than one file per sample. This is due to the way in which the samples were sequenced. The Illumina sequencing instrument will create one file for each individual "lane" of the flow cell. Rather than keeping track of all of these files, we will concatenate (merge) all the files belonging to each sample. Because we did paired-end sequencing, we should end up with two files for each sample: an "R1" file and an "R2" file. First, prepare a folder for the new files:
 
 ```bash
-cd /scratch/computingID/tutorial/
+cd /scratch/mds5cg/tutorial/
 mkdir 1-cat
 ```
 
