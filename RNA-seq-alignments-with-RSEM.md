@@ -94,3 +94,21 @@ squeue -u mds5cg
 ```
 
 Again, this will take a few hours, so feel free to log out.
+
+-----
+
+Once this has completed, we should see a bunch of files in our `3-rsem` folder. The files we're interested in at the moment are the `.isoforms.results` files. Let's take a look at one of them:
+
+```bash
+cd /scratch/mds5cg/tutorial/3-rsem
+
+head MADM-bead1.isoforms.results
+# Output:
+# transcript_id	gene_id	length	effective_length	expected_count	TPM	FPKM	IsoPct
+# ENSMUST00000000001.4	ENSMUST00000000001.4	3262	3125.68	0.00	0.00	0.00	0.00
+# ENSMUST00000000003.13	ENSMUST00000000003.13	902	765.68	0.00	0.00	0.00	0.00
+# ENSMUST00000000010.8	ENSMUST00000000010.8	2574	2437.68	0.00	0.00	0.00	0.00
+# ENSMUST00000000028.13	ENSMUST00000000028.13	2143	2006.68	0.00	0.00	0.00	0.00
+```
+
+You should see something like this. This has the Ensembl transcript IDs along with the "expected counts" and the "TPM" values.
