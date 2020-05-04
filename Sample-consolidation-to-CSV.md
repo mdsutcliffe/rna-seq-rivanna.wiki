@@ -32,9 +32,13 @@ It's possible that you don't have some of the required R packages installed. If 
 ```R
 install.packages("lme4")
 
-library(BiocManager)
-BiocManager::install("tximport")
+install.packages("Tmisc")
 
 install.packages("devtools")
 devtools::install_github("stephenturner/annotables")
+
+devtools::install_github("tidyverse/tidyverse")
+
+library(BiocManager)
+BiocManager::install("tximport")
 ```
