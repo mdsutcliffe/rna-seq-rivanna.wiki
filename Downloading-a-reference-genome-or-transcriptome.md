@@ -47,7 +47,7 @@ cat Mus_musculus.GRCm38.cdna.all.fa ERCC92.fa > Mus_musculus.GRCm.38.cdna.all_ER
 
 This reference transcriptome is a large file. To speed up the alignments, many software packages will "index" the reference. The details are beyond the scope of this tutorial, but essentially it organizes the reference and splits it into multiple files.
 
-The RSEM software has a function that does this for us. So we need to get the RSEM software. Remember how we downloaded and installed the *ea-utils* package from the internet? That's actually not necessary here. Rivanna has some pre-installed software packages that are frequently used by its users. These software packages include other programming languages like MATLAB, R, and python. They also include a lot of RNA-seq packages, such as RSEM.
+The [RSEM software](http://deweylab.github.io/RSEM/) has a function that does this for us. So we need to get the RSEM software. Remember how we downloaded and installed the *ea-utils* package from the internet? That's actually not necessary here. Rivanna has some pre-installed software packages that are frequently used by its users. These software packages include other programming languages like MATLAB, R, and python. They also include a lot of RNA-seq packages, such as RSEM.
 
 To see a list of software packages available to you, run:
 
