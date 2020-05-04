@@ -67,7 +67,7 @@ After running the above `ijob` command, you should see a confirmation message: `
 Similar to how we did the concatenation step, we will loop through the samples, call the software function `fastq-mcf` and provide the adapter sequence file, our sample files, and output file names.
 
 ```bash
-cd /scratch/computingID/tutorial/
+cd /scratch/mds5cg/tutorial/
 mkdir 2-trim
 # Also make a subfolder to save the log files
 mkdir 2-trim/log
@@ -88,7 +88,7 @@ done
 This step should only take ~15 minutes to complete, but we reserved the processors for the full hour. We can return these cores early (think library books) with the following command:
 
 ```bash
-scancel -u computingID
+scancel -u mds5cg
 ```
 
 Lastly, we want to verify that the adapter trimming step had worked. Above, I mentioned that the software will trim off the adapter sequences. However, if a read is mostly just the adapter, it will end up too short to confidently align later. Knowing this, the software will remove these reads for us.
@@ -96,7 +96,7 @@ Lastly, we want to verify that the adapter trimming step had worked. Above, I me
 But how many reads did it remove? We can find this information in the log files. The command below will find those log files, look for specific strings in them, and get the number of reads.
 
 ```bash
-cd /scratch/computingID/tutorial/
+cd /scratch/mds5cg/tutorial/
 
 SAMPLES=$(find 2-trim/log -name *.log | cut -f 3 -d "/" | cut -f 1 -d "." | sort -u)
 for ISAMPLE in $SAMPLES
