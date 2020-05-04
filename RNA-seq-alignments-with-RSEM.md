@@ -111,4 +111,4 @@ head MADM-bead1.isoforms.results
 # ENSMUST00000000028.13	ENSMUST00000000028.13	2143	2006.68	0.00	0.00	0.00	0.00
 ```
 
-You should see something like this. This has the Ensembl transcript IDs along with the "expected counts" and the "TPM" values.
+You should see something like this. This has the Ensembl transcript IDs (`transcript_id`) along with the raw counts (`expected_count`) and the normalized counts (`TPM`).
