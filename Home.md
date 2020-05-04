@@ -5,5 +5,5 @@ Welcome to the rna-seq-rivanna wiki! The goal of this tutorial is to teach you h
 2. [Uploading sequencing files](https://github.com/mdsutcliffe/rna-seq-rivanna/wiki/Uploading-sequencing-files)
 3. [Concatenating files](https://github.com/mdsutcliffe/rna-seq-rivanna/wiki/Concatenating-files)
 4. [Adapter trimming](https://github.com/mdsutcliffe/rna-seq-rivanna/wiki/Adapter-trimming)
-5. Downloading a reference genome
+5. [Downloading a reference genome or transcriptome](https://github.com/mdsutcliffe/rna-seq-rivanna/wiki/Downloading-a-reference-genome-or-transcriptome)
 6. Alignment using RSEM
