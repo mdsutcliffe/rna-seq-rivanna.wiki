@@ -42,3 +42,9 @@ devtools::install_github("tidyverse/tidyverse")
 library(BiocManager)
 BiocManager::install("tximport")
 ```
+
+This script should only take a couple minutes to run. After it's finished, you should notice a new file `rsem_tutorial.csv` in your directory.
+
+In this file, each row is a gene. Each column (after the first 9 descriptive columns) is a sample.
+
+And we are done! We can now download this file, import it into R (or any other program) and begin our analysis.
