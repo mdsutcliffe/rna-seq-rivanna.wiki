@@ -3,7 +3,7 @@ We are done with our six samples for now. We've done everything we can to prepar
 First, let's make a folder in our `home` directory to keep this reference. We will save it to our `home` directory because we can reuse it as long as we're aligning mouse samples.
 
 ```bash
-cd /home/computingID
+cd /home/mds5cg
 mkdir ref
 cd ref
 # Make a subfolder in case we want to download other references in the future
@@ -65,14 +65,14 @@ module avail
 Now, let's reserve some processing cores, load RSEM (and bowtie-2, the actual aligner), and prepare the reference.
 
 ```bash
-cd /home/computingID/ref/grcm38_cDNA_ERCC
+cd /home/mds5cg/ref/grcm38_cDNA_ERCC
 
 ijob -A janeslab -p standard -c 1 -t 1:00:00
 
 module load gcc bowtie2 rsem
 rsem-prepare-reference --bowtie2 Mus_musculus.GRCm.38.cdna.all_ERCC.fa grcm38_ercc_rsem
 
-scancel -u computingID
+scancel -u mds5cg
 ```
 
 This step should take ~20 minutes. Make sure to cancel your reservation (as in the last line above) after finishing. You should now see a bunch of files that begin with `grcm38_ercc_rsem`. These are the files that we will provide to RSEM during the alignment step.
