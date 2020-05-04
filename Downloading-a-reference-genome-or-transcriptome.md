@@ -46,3 +46,33 @@ cat Mus_musculus.GRCm38.cdna.all.fa ERCC92.fa > Mus_musculus.GRCm.38.cdna.all_ER
 ### RSEM indexing
 
 This reference transcriptome is a large file. To speed up the alignments, many software packages will "index" the reference. The details are beyond the scope of this tutorial, but essentially it organizes the reference and splits it into multiple files.
+
+The RSEM software has a function that does this for us. So we need to get the RSEM software. Remember how we downloaded and installed the *ea-utils* package from the internet? That's actually not necessary here. Rivanna has some pre-installed software packages that are frequently used by its users. These software packages include other programming languages like MATLAB, R, and python. They also include a lot of RNA-seq packages, such as RSEM.
+
+To see a list of software packages available to you, run:
+
+```bash
+module avail
+```
+
+There are some additional software packages, but you first have to load `gcc` (not explained here):
+
+```bash
+module load gcc
+module avail
+```
+
+Now, let's reserve some processing cores, load RSEM (and bowtie-2, the actual aligner), and prepare the reference.
+
+```bash
+cd /home/computingID/ref/grcm38_cDNA_ERCC
+
+ijob -A janeslab -p standard -c 1 -t 1:00:00
+
+module load gcc bowtie2 rsem
+rsem-prepare-reference --bowtie2 Mus_musculus.GRCm.38.cdna.all_ERCC.fa grcm38_ercc_rsem
+
+scancel -u computingID
+```
+
+This step should take ~20 minutes. Make sure to cancel your reservation (as in the last line above) after finishing. You should now see a bunch of files that begin with `grcm38_ercc_rsem`. These are the files that we will provide to RSEM during the alignment step.
