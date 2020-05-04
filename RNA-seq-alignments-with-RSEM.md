@@ -3,7 +3,7 @@ This is the **big** step. We have pre-processed our sample files and we have pre
 First, let's make a folder to save the output.
 
 ```bash
-cd /scratch/computingID/tutorial/
+cd /scratch/mds5cg/tutorial/
 mkdir 3-rsem
 
 # Log out for the next step
@@ -50,10 +50,47 @@ done
 ISAMPLE=$1
 
 # Save the reference directory as a variable
-REF="/home/computingID/ref/grcm38_cDNA_ERCC/grcm38_ercc_rsem"
+REF="/home/mds5cg/ref/grcm38_cDNA_ERCC/grcm38_ercc_rsem"
 
 module load gcc bowtie2 samtools rsem
 
 rsem-calculate-expression -p 1 --bowtie2 --single-cell-prior --paired-end ./2-trim/${ISAMPLE}_R1.trim.fastq.gz ./2-trim/${ISAMPLE}_R2.trim.fastq.gz $REF ./3-rsem/${ISAMPLE}
-
 ```
+
+`#SBATCH` = header information that is read by Rivanna to allocate processing cores
+
+`-p 1` = use 1 core. This should match the header information.
+
+`--bowtie2` = aligner that we will use
+
+`--single-cell-prior` = a parameter that we use for our 10cRNA-seq samples. We expect to have fewer genes expressed compared to bulk samples.
+
+-----
+
+Now that you've saved these two files, we will upload them to Rivanna. Open up Terminal and run:
+
+```bash
+scp submit.sh computingID@rivanna.hpc.virginia.edu:/scratch/mds5cg/tutorial
+scp align.sh computingID@rivanna.hpc.virginia.edu:/scratch/mds5cg/tutorial
+```
+
+Log back in to Rivanna, and you should now see those files. Before we run these scripts, we need to make it an "executable" file.
+
+```bash
+cd /scratch/mds5cg/tutorial
+chmod u+x *.sh
+```
+
+Now, let's run the `submit.sh` script, which will loop through the six samples, and submit jobs for each.
+
+```bash
+./submit.sh
+```
+
+To check the status of these jobs, run:
+
+```bash
+squeue -u mds5cg
+```
+
+Again, this will take a few hours, so feel free to log out.
