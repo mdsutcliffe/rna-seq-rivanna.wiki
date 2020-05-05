@@ -9,3 +9,7 @@ Welcome to the rna-seq-rivanna wiki! The goal of this tutorial is to teach you h
 6. [RNA-seq alignments with RSEM](https://github.com/mdsutcliffe/rna-seq-rivanna/wiki/RNA-seq-alignments-with-RSEM)
 7. [Sample consolidation to CSV](https://github.com/mdsutcliffe/rna-seq-rivanna/wiki/Sample-consolidation-to-CSV)
 8. [TPM normalization](https://github.com/mdsutcliffe/rna-seq-rivanna/wiki/TPM-normalization)
+
+## Additional information
+
+[Writing scripts within Rivanna](https://github.com/mdsutcliffe/rna-seq-rivanna/wiki/Writing-scripts-in-Rivanna)
