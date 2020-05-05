@@ -13,3 +13,5 @@ Welcome to the rna-seq-rivanna wiki! The goal of this tutorial is to teach you h
 ## Additional information
 
 [Writing scripts within Rivanna](https://github.com/mdsutcliffe/rna-seq-rivanna/wiki/Writing-scripts-in-Rivanna)
+
+[Updating Bowtie2 software](https://github.com/mdsutcliffe/rna-seq-rivanna/wiki/Updating-Bowtie2-software)
