@@ -15,7 +15,7 @@ Now, you will need a few files for this that can be found in the "Code" tab with
 
 [fixERCCs.R](https://github.com/mdsutcliffe/rna-seq-rivanna/blob/master/fixERCCs.R) = script to reformat ERCC genes.
 
-[rsem2csv.R](https://github.com/mdsutcliffe/rna-seq-rivanna/blob/master/rsem2csv.R) = script that we will run to generate the CSV file.
+[rsem2csv.R](https://github.com/mdsutcliffe/rna-seq-rivanna/blob/master/rsem2csv.R) = script that we will run to generate the CSV file. NOTE: If your reads are all of similar length (i.e. if you followed the small sample cDNA amplification protocol), make sure that the countsFromAbundance option = "no" and not the more commonly used "lengthScaledTPM". The provided file should already have this change.
 
 Upload these files to this `4-csv` folder. Then we will load R and run the `rsem2csv.R` script.
 
