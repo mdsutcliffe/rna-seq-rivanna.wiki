@@ -13,3 +13,5 @@
 6. [RNA-seq alignments with RSEM](https://github.com/mdsutcliffe/rna-seq-rivanna/wiki/RNA-seq-alignments-with-RSEM)
 
 7. [Sample consolidation to CSV](https://github.com/mdsutcliffe/rna-seq-rivanna/wiki/Sample-consolidation-to-CSV)
+
+8. [TPM normalization](https://github.com/mdsutcliffe/rna-seq-rivanna/wiki/TPM-normalization)
