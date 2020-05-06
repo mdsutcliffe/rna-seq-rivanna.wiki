@@ -15,3 +15,5 @@ Welcome to the rna-seq-rivanna wiki! The goal of this tutorial is to teach you h
 [Writing scripts within Rivanna](https://github.com/mdsutcliffe/rna-seq-rivanna/wiki/Writing-scripts-in-Rivanna)
 
 [Updating Bowtie2 software](https://github.com/mdsutcliffe/rna-seq-rivanna/wiki/Updating-Bowtie2-software)
+
+[Faster alignments by parallelizing](https://github.com/mdsutcliffe/rna-seq-rivanna/wiki/Faster-alignments-by-parallelizing)
